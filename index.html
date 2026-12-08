@@ -5,175 +5,245 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Proyecto universitario de Aplicaciones Web: una galería comentada de fotografías de cosplay."
+      content="Galería de cosplay y agenda de trabajos del equipo Cosplay en foco."
     >
     <meta name="theme-color" content="#f6f4ee">
-    <title>Cosplay en foco | Proyecto de Aplicaciones Web</title>
+    <title>Cosplay en foco | Galería y trabajos</title>
     <link rel="stylesheet" href="./CSS/styles.css">
     <script src="./JS/app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <header class="hero" id="inicio">
-      <img
-        class="hero__bg"
-        src="./images/cosplay-lila-exterior.jpg"
-        alt=""
-        fetchpriority="high"
-      >
-      <div class="hero-content">
-        <p class="eyebrow eyebrow--light">Proyecto de Aplicaciones Web</p>
-        <h1>Cosplay <em>en foco.</em></h1>
-        <p class="hero__description">
-          Una galería comentada para observar vestuario, caracterización,
-          encuadre y luz en cinco fotografías de cosplay.
-        </p>
-        <a class="btn-hero" href="#galeria">
-          Ver la colección
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <a class="hero__scroll" href="#contenido" aria-label="Desplazarse al contenido">
-        <span aria-hidden="true">↓</span>
-      </a>
+    <header class="mobile-header">
+      <a class="brand" href="#inicio">Cosplay <span>en foco</span></a>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-controls="siteNav"
+        aria-expanded="false"
+      >Menú</button>
     </header>
 
-    <main id="contenido">
-      <section class="intro section-wrap" id="proyecto" aria-labelledby="introTitle">
-        <div class="intro__copy">
-          <p class="eyebrow">Sobre la galería</p>
-          <h2 id="introTitle">Mis fotos de cosplay favoritas.</h2>
+    <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+      <a class="brand site-nav__brand" href="#inicio">Cosplay <span>en foco</span></a>
+      <p class="site-nav__caption">Navegación</p>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#agenda">Agendar trabajo</a></li>
+        <li><a href="#contacto">Contacto y ubicación</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-shell">
+      <header class="hero" id="inicio">
+        <img
+          class="hero__bg"
+          src="./images/cosplay-lila-exterior.jpg"
+          alt=""
+          fetchpriority="high"
+        >
+        <div class="hero-content">
+          <p class="eyebrow eyebrow--light">Cosplay, ideas y proyectos</p>
+          <h1>Cosplay <em>en foco.</em></h1>
+          <p class="hero__description">
+            Un espacio para compartir cosplays, organizar proyectos y dar vida a nuevas ideas.
+          </p>
+          <a class="button button--light" href="#galeria">Ver la galería</a>
         </div>
-        <p class="intro__text">
-          Aquí junté cinco fotos de cosplay de personajes de mis juegos favoritos.
-          Cada una tiene el nombre del personaje y el juego al que pertenece.
-        </p>
-      </section>
+      </header>
 
-      <section class="highlights section-wrap" aria-label="Temas de la colección">
-        <article class="highlight-card">
-          <span class="highlight-card__number">01</span>
-          <h3>Caracterización</h3>
-          <p>Pelucas, maquillaje y accesorios que definen la apariencia del personaje.</p>
-        </article>
-        <article class="highlight-card">
-          <span class="highlight-card__number">02</span>
-          <h3>Vestuario</h3>
-          <p>Materiales, colores y detalles visibles en cada conjunto.</p>
-        </article>
-        <article class="highlight-card">
-          <span class="highlight-card__number">03</span>
-          <h3>Composición</h3>
-          <p>Encuadre, luz y fondo que ayudan a dirigir la atención.</p>
-        </article>
-      </section>
+      <main id="contenido">
+        <section class="intro section-wrap" aria-labelledby="introTitle">
+          <div>
+            <p class="eyebrow">Bienvenidos</p>
+            <h2 id="introTitle">De una idea a un cosplay hecho realidad.</h2>
+          </div>
+          <p>
+            Somos un equipo escolar interesado en el cosplay y la creatividad.
+            En esta página mostramos referencias y llevamos un registro sencillo
+            de los trabajos que queremos realizar.
+          </p>
+        </section>
 
-      <section class="gallery-section" id="galeria" aria-labelledby="galleryTitle">
-        <div class="section-wrap">
+        <section class="gallery-section" id="galeria" aria-labelledby="galleryTitle">
+          <div class="section-wrap">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Personajes y referencias</p>
+                <h2 id="galleryTitle">Galería de cosplay</h2>
+              </div>
+              <p class="section-heading__aside">Cinco personajes de nuestros juegos favoritos.</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+            <noscript>
+              <p class="notice">Activa JavaScript para explorar la galería.</p>
+            </noscript>
+          </div>
+        </section>
+
+        <section class="section-wrap team-section" id="equipo" aria-labelledby="teamTitle">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Selección visual · 5 fotografías</p>
-              <h2 id="galleryTitle">Galería comentada</h2>
+              <p class="eyebrow">Quienes estamos detrás</p>
+              <h2 id="teamTitle">Equipo de trabajo</h2>
             </div>
           </div>
-
-          <div class="gallery-tools">
-            <div class="filter-list" role="group" aria-label="Filtrar fotografías por tipo de escena">
-              <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true">
-                Todos
-              </button>
-              <button class="filter-button" type="button" data-filter="exterior" aria-pressed="false">
-                Exterior
-              </button>
-              <button class="filter-button" type="button" data-filter="interior" aria-pressed="false">
-                Interior
-              </button>
-              <button class="filter-button" type="button" data-filter="retrato" aria-pressed="false">
-                Retrato
-              </button>
-            </div>
-            <label class="search-field">
-              <span class="visually-hidden">Buscar en la galería</span>
-              <span class="search-field__icon" aria-hidden="true">⌕</span>
-              <input
-                id="gallerySearch"
-                type="search"
-                placeholder="Buscar en la colección"
-                autocomplete="off"
-              >
-            </label>
+          <div class="team-grid">
+            <article class="team-card">
+              <span class="team-card__number">01</span>
+              <h3>[Nombre del integrante]</h3>
+              <p>Diseño y organización</p>
+            </article>
+            <article class="team-card">
+              <span class="team-card__number">02</span>
+              <h3>[Nombre del integrante]</h3>
+              <p>Vestuario y accesorios</p>
+            </article>
+            <article class="team-card">
+              <span class="team-card__number">03</span>
+              <h3>[Nombre del integrante]</h3>
+              <p>Fotografía y contenido</p>
+            </article>
           </div>
+          <p class="edit-note">Cambien los nombres y las funciones por los datos reales del equipo.</p>
+        </section>
 
-          <p class="gallery-count" id="galleryCount" aria-live="polite"></p>
-          <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
-          <noscript>
-            <p class="notice">Activa JavaScript para explorar y filtrar las fotografías.</p>
-          </noscript>
-        </div>
-      </section>
+        <section class="about-section" id="nosotros" aria-labelledby="aboutTitle">
+          <div class="section-wrap">
+            <p class="eyebrow">Sobre el proyecto</p>
+            <h2 id="aboutTitle">Nos gusta crear y compartir.</h2>
+            <div class="about-grid">
+              <article>
+                <h3>Misión</h3>
+                <p>Compartir ideas de cosplay y organizar cada proyecto con creatividad y responsabilidad.</p>
+              </article>
+              <article>
+                <h3>Visión</h3>
+                <p>Formar una comunidad donde podamos aprender, colaborar y disfrutar el proceso creativo.</p>
+              </article>
+            </div>
+          </div>
+        </section>
 
-      <section class="references-section" id="referencias" aria-labelledby="referencesTitle">
-        <div class="section-wrap">
+        <section class="section-wrap work-section" id="agenda" aria-labelledby="workTitle">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Fuentes de la colección</p>
-              <h2 id="referencesTitle">Referencias de las imágenes</h2>
+              <p class="eyebrow">Organización del equipo</p>
+              <h2 id="workTitle">Agendar un trabajo</h2>
+            </div>
+            <p class="section-heading__aside">
+              Completa los datos para guardar un proyecto en esta computadora.
+            </p>
+          </div>
+
+          <div class="work-layout">
+            <form class="booking-form" id="bookingForm">
+              <label>
+                Nombre de la persona
+                <input id="customerName" name="customerName" type="text" maxlength="80" required>
+              </label>
+              <label>
+                Fecha del pedido
+                <input id="orderDate" name="orderDate" type="date" required>
+              </label>
+              <label>
+                Anticipo
+                <input id="deposit" name="deposit" type="number" min="0" step="0.01" required>
+              </label>
+              <label>
+                Fecha de entrega
+                <input id="deliveryDate" name="deliveryDate" type="date" required>
+              </label>
+              <label class="form-field--wide">
+                Descripción del trabajo
+                <textarea
+                  id="workDescription"
+                  name="workDescription"
+                  rows="4"
+                  maxlength="500"
+                  required
+                ></textarea>
+              </label>
+              <label>
+                Estatus inicial
+                <select id="workStatus" name="workStatus" required>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En proceso">En proceso</option>
+                </select>
+              </label>
+              <button class="button button--primary form-field--wide" type="submit">
+                Guardar trabajo
+              </button>
+              <p class="form-message form-field--wide" id="formMessage" role="status" aria-live="polite"></p>
+            </form>
+
+            <section class="pending-panel" aria-labelledby="pendingTitle">
+              <div class="pending-panel__heading">
+                <div>
+                  <p class="eyebrow">Agenda</p>
+                  <h3 id="pendingTitle">Trabajos pendientes</h3>
+                </div>
+                <span class="pending-count" id="pendingCount" aria-live="polite">0</span>
+              </div>
+              <p class="pending-empty" id="pendingEmpty">Todavía no hay trabajos guardados.</p>
+              <div class="work-list" id="workList" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="contact-section" id="contacto" aria-labelledby="contactTitle">
+          <div class="section-wrap contact-grid">
+            <div>
+              <p class="eyebrow">Encuéntranos</p>
+              <h2 id="contactTitle">Contacto y ubicación</h2>
+            </div>
+            <div>
+              <p><strong>Correo:</strong> <span>[Agrega el correo del equipo]</span></p>
+              <p><strong>Ubicación:</strong> <span>[Agrega tu ciudad o comunidad]</span></p>
+              <p class="edit-note">Reemplacen estos espacios con información que puedan compartir.</p>
             </div>
           </div>
-          <ol class="reference-list" id="referenceList">
-            <li class="reference-item" id="ref-1">
-              <span class="reference-item__number">[1]</span>
+        </section>
+
+        <section class="references-section" id="referencias" aria-labelledby="referencesTitle">
+          <div class="section-wrap">
+            <div class="section-heading">
               <div>
-                <h3>Cantarella — Wuthering Waves</h3>
-                <p><code>cosplay-lila-exterior.jpg</code></p>
+                <p class="eyebrow">Archivos de la galería</p>
+                <h2 id="referencesTitle">Referencias</h2>
               </div>
-            </li>
-            <li class="reference-item" id="ref-2">
-              <span class="reference-item__number">[2]</span>
-              <div>
-                <h3>Nefer — Genshin Impact</h3>
-                <p><code>cosplay-verde-interior.jpg</code></p>
-              </div>
-            </li>
-            <li class="reference-item" id="ref-3">
-              <span class="reference-item__number">[3]</span>
-              <div>
-                <h3>Mavuika — Genshin Impact</h3>
-                <p><code>cosplay-rojo-exterior.jpg</code></p>
-              </div>
-            </li>
-            <li class="reference-item" id="ref-4">
-              <span class="reference-item__number">[4]</span>
-              <div>
-                <h3>Zani — Wuthering Waves</h3>
-                <p><code>cosplay-blanco-retrato.jpg</code></p>
-              </div>
-            </li>
-            <li class="reference-item" id="ref-5">
-              <span class="reference-item__number">[5]</span>
-              <div>
-                <h3>Evelyn — Zenless Zone Zero</h3>
-                <p><code>cosplay-rubio-interior.jpg</code></p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-    </main>
+            </div>
+            <ol class="reference-list">
+              <li><span>[1]</span> Cantarella — Wuthering Waves <code>cosplay-lila-exterior.jpg</code></li>
+              <li><span>[2]</span> Nefer — Genshin Impact <code>cosplay-verde-interior.jpg</code></li>
+              <li><span>[3]</span> Mavuika — Genshin Impact <code>cosplay-rojo-exterior.jpg</code></li>
+              <li><span>[4]</span> Zani — Wuthering Waves <code>cosplay-blanco-retrato.jpg</code></li>
+              <li><span>[5]</span> Evelyn — Zenless Zone Zero <code>cosplay-rubio-interior.jpg</code></li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer__brand" href="#inicio">Cosplay <span>en foco</span></a>
+        <p>Un proyecto para compartir ideas y organizar trabajos de cosplay.</p>
+        <a href="#inicio">Volver al inicio ↑</a>
+      </footer>
+    </div>
 
     <dialog class="photo-dialog" id="photoDialog" aria-labelledby="dialogTitle">
-      <button class="photo-dialog__close" id="dialogClose" type="button" aria-label="Cerrar">
-        <span aria-hidden="true">×</span>
-      </button>
+      <button class="photo-dialog__close" id="dialogClose" type="button" aria-label="Cerrar">×</button>
       <img class="photo-dialog__image" id="dialogImage" src="" alt="">
       <div class="photo-dialog__copy">
         <p class="eyebrow" id="dialogCategory"></p>
         <h2 id="dialogTitle"></h2>
         <p id="dialogDescription"></p>
-        <a class="text-link dialog-reference" id="dialogReference" href="#referencias">
-          Consultar referencia <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </dialog>
   </body>

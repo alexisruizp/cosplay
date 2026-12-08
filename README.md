@@ -1,17 +1,29 @@
-# Cosplay en foco
+# Cosplay
 
-### Nombre del alumno: [escribe tu nombre]
+Proyecto escolar de Aplicaciones Web: una página adaptable para presentar una galería de cosplay y organizar trabajos de ejemplo.
 
-Proyecto académico para la materia de Aplicaciones Web. La página funciona como una galería comentada de cinco fotografías de cosplay y presenta observaciones sobre vestuario, caracterización, encuadre y luz.
+## Secciones
 
-## Objetivos
+- **Presentación:** introducción al proyecto.
+- **Galería:** cinco cosplays identificados por personaje y juego; cada tarjeta abre una descripción.
+- **Equipo:** tres tarjetas editables para agregar los nombres y funciones reales.
+- **Nosotros:** misión y visión del equipo.
+- **Agendar trabajo:** formulario con persona, fecha del pedido, anticipo, fecha de entrega, descripción y estatus.
+- **Trabajos pendientes:** lista de trabajos guardados con opción de actualizar su estatus.
+- **Contacto y ubicación:** reemplaza los campos entre corchetes con información que el equipo pueda compartir.
+- **Referencias:** nombres y archivos locales usados en la galería.
 
-1. Organizar el contenido con etiquetas semánticas de HTML.
-2. Aplicar CSS adaptable para mostrar las fotografías en distintos tamaños de pantalla.
-3. Usar JavaScript y el DOM para generar las tarjetas, aplicar filtros, buscar y abrir los detalles de una imagen.
-4. Practicar la referencia de imágenes e indicar cuándo falta información sobre su procedencia.
+## Guardado y validación
 
-## Estructura del proyecto
+El formulario valida los campos requeridos, que el anticipo no sea negativo y que la fecha de entrega sea igual o posterior a la del pedido. Los trabajos se guardan en `localStorage` mediante una API pequeña definida en `JS/app.js`; permanecen en el mismo navegador y computadora.
+
+Esto es almacenamiento local de práctica, no un servidor o API remota. Los datos no se comparten entre dispositivos ni se deben usar para información privada o pagos reales. Si se borran los datos del navegador, también se borran los trabajos guardados.
+
+## Datos por completar
+
+En `index.html`, reemplaza los marcadores `[Nombre del integrante]`, `[Agrega el correo del equipo]` y `[Agrega tu ciudad o comunidad]` con los datos que decidan publicar. Ajusta misión, visión y funciones a las del equipo.
+
+## Estructura
 
 ```text
 .
@@ -26,76 +38,31 @@ Proyecto académico para la materia de Aplicaciones Web. La página funciona com
 ├── JS/
 │   └── app.js
 ├── JavaScript_DOM/
-│   ├── Parte_1/
-│   │   └── fundamentos.js
-│   ├── Parte_2/
-│   └── Parte_3/
 ├── index.html
 └── README.md
 ```
 
-## Referencias de las imágenes
+## Cómo probarlo
 
-Las imágenes se recibieron como archivos adjuntos al proyecto. Los nombres de personajes y juegos que aparecen abajo fueron proporcionados por el alumno; no se proporcionaron autor, URL de publicación ni fecha de consulta. Por eso no se atribuyen las fotografías a una cosplayer ni se inventan citas. Si las imágenes provienen de una página pública, hay que añadir su enlace y autoría para completar la referencia académica.
+Abre `index.html` en un navegador moderno. Prueba la navegación en pantalla pequeña, abre una tarjeta de la galería y agrega un trabajo de prueba con fecha de entrega válida. Recarga la página para comprobar que el trabajo sigue guardado. Para borrar los datos de prueba, limpia el almacenamiento local del sitio desde las herramientas del navegador.
 
-1. `cosplay-lila-exterior.jpg`: Cantarella, de *Wuthering Waves*; retrato con peluca lila y vestuario blanco y azul.
-2. `cosplay-verde-interior.jpg`: Nefer, de *Genshin Impact*; retrato con peluca negra y vestuario oscuro con detalles verdes y dorados.
-3. `cosplay-rojo-exterior.jpg`: Mavuika, de *Genshin Impact*; retrato con peluca roja frente a rocas y agua.
-4. `cosplay-blanco-retrato.jpg`: Zani, de *Wuthering Waves*; retrato con peluca blanca y accesorios negros frente a una pared de concreto.
-5. `cosplay-rubio-interior.jpg`: Evelyn, de *Zenless Zone Zero*; retrato con peluca rubia en un espacio interior.
+## Git: trabajar con ramas
 
-Las descripciones combinan el personaje indicado por el alumno con observaciones de lo que se ve en las fotografías; no identifican a las cosplayers ni afirman dónde se tomaron.
+El repositorio debe conservar `main` y al menos una rama de trabajo. Para iniciar un cambio, crea una rama con un nombre que describa la tarea:
 
-## Ejemplo de JavaScript
-
-```js
-const fotos = document.querySelectorAll(".photo-card");
-console.log(`Fotografías en la página: ${fotos.length}`);
+```bash
+git switch -c feature/agenda-trabajos
+git add .
+git commit -m "Agregar agenda de trabajos"
+git push -u origin feature/agenda-trabajos
 ```
 
-## Cómo abrirlo
+Después, abre un pull request de esa rama hacia `main`. Cuando se revise y se integre el cambio, puedes iniciar otra tarea en una rama nueva:
 
-Abre `index.html` en el navegador. No requiere instalar paquetes. Prueba los filtros, el buscador y la ventana de detalles de cada fotografía.
+```bash
+git switch main
+git pull
+git switch -c feature/datos-del-equipo
+```
 
-## Lista de tareas
-
-- [x] Crear la estructura HTML, la navegación y el hero.
-- [x] Mostrar las cinco imágenes compartidas en tarjetas con descripciones y referencias numeradas.
-- [x] Agregar filtros, búsqueda y una ventana de detalles con JavaScript.
-- [x] Crear las carpetas `JavaScript_DOM/Parte_1`, `Parte_2` y `Parte_3`.
-- [ ] Sustituir `[escribe tu nombre]` por el nombre del alumno.
-- [ ] Añadir autor y enlaces originales de las fotos, si están disponibles.
-- [ ] Completar en las carpetas de DOM los ejercicios que se vayan viendo en clase.
-- [ ] Crear el repositorio en GitHub y subir los avances mediante pull requests.
-
-## Publicar los avances en GitHub
-
-1. Configura tu nombre y correo en Git Bash:
-
-   ```bash
-   git config --global user.name "Tu nombre"
-   git config --global user.email "tu-correo"
-   ```
-
-2. Crea un repositorio vacío en GitHub para este proyecto.
-3. Abre una terminal en esta carpeta y enlaza el repositorio:
-
-   ```bash
-   git init
-   git branch -M main
-   git add .
-   git commit -m "Crear galeria de cosplay"
-   git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
-   git push -u origin main
-   ```
-
-4. Para subir un avance, crea una rama y envíala:
-
-   ```bash
-   git checkout -b add-mejora-galeria
-   git add .
-   git commit -m "Agregar mejora a la galeria"
-   git push -u origin add-mejora-galeria
-   ```
-
-5. Abre un pull request de la rama hacia `main` y agrega a **Rigo0804** como revisor, según la práctica del curso.
+Así se mantienen varias ramas durante el desarrollo sin trabajar directamente sobre `main`.
