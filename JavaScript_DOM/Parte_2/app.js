@@ -1,44 +1,45 @@
-const fruits = ["mandarina", "fresa", "naranja", "manzana", "platano", "kiwi"];
-const fruitButton = document.getElementById("fruitButton");
-const fruitPanel = document.getElementById("fruitPanel");
+let fruits = ["mandarina", "fresa", "naranja", "manzana", "platano", "kiwi"];
+let fruitButton = document.getElementById("fruitButton");
+let fruitPanel = document.getElementById("fruitPanel");
 
 fruitButton.addEventListener("click", () => {
-  fruitPanel.replaceChildren();
+  fruitPanel.textContent = "";
 
-  const fruitList = document.createElement("ul");
+  let fruitList = document.createElement("ul");
 
-  fruits.forEach((fruit) => {
-    const item = document.createElement("li");
-    item.textContent = fruit;
+  for (let i = 0; i < fruits.length; i++) {
+    let item = document.createElement("li");
+    item.textContent = fruits[i];
     fruitList.appendChild(item);
-  });
+  }
 
   fruitPanel.appendChild(fruitList);
 });
 
-const taskInput = document.getElementById("taskInput");
-const addTaskButton = document.getElementById("addTaskButton");
-const taskPanel = document.getElementById("taskPanel");
+let taskInput = document.getElementById("taskInput");
+let addTaskButton = document.getElementById("addTaskButton");
+let taskPanel = document.getElementById("taskPanel");
 
 function addTask() {
-  const taskText = taskInput.value.trim();
+  let taskText = taskInput.value.trim();
   if (taskText === "") return;
 
-  const task = document.createElement("div");
+  let task = document.createElement("div");
   task.className = "task";
 
-  const text = document.createElement("span");
+  let text = document.createElement("span");
   text.textContent = taskText;
 
-  const removeButton = document.createElement("button");
+  let removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.textContent = "Eliminar";
-  removeButton.setAttribute("aria-label", `Eliminar tarea: ${taskText}`);
+  removeButton.setAttribute("aria-label", "Eliminar tarea: " + taskText);
   removeButton.addEventListener("click", () => {
     taskPanel.removeChild(task);
   });
 
-  task.append(text, removeButton);
+  task.appendChild(text);
+  task.appendChild(removeButton);
   taskPanel.appendChild(task);
   taskInput.value = "";
   taskInput.focus();

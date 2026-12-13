@@ -2,5 +2,5 @@
 
 Ejercicios de JavaScript y DOM:
 
-- Lista de frutas creada con `document.createElement()`.
-- Generador de tareas con botones para agregar y quitar tareas.
+- Lista de frutas creada con `document.createElement()` y `appendChild()`.
+- Generador de tareas con `createElement()`, `appendChild()` y `removeChild()`.
