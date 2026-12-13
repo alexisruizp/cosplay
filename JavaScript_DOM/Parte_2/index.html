@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript y DOM - Parte 2</title>
+    <style>
+      body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px;
+        font-family: Arial, sans-serif;
+      }
+
+      section {
+        margin-bottom: 36px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+
+      button {
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+
+      #taskPanel {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .task {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      .task button {
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <h2>Lista de frutas</h2>
+      <button id="fruitButton" type="button">Mostrar frutas</button>
+      <div id="fruitPanel"></div>
+    </section>
+
+    <section>
+      <h2>Generador de tareas</h2>
+      <label for="taskInput">Tarea</label>
+      <input id="taskInput" type="text" maxlength="100">
+      <button id="addTaskButton" type="button">Agregar tarea</button>
+      <div id="taskPanel"></div>
+    </section>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
