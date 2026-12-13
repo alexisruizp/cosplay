@@ -1,52 +1,52 @@
-let fruits = ["mandarina", "fresa", "naranja", "manzana", "platano", "kiwi"];
-let fruitButton = document.getElementById("fruitButton");
-let fruitPanel = document.getElementById("fruitPanel");
+let characters = ["Cantarella", "Nefer", "Mavuika", "Zani", "Evelyn"];
+let characterButton = document.getElementById("characterButton");
+let characterPanel = document.getElementById("characterPanel");
 
-fruitButton.addEventListener("click", () => {
-  fruitPanel.textContent = "";
+characterButton.addEventListener("click", () => {
+  characterPanel.textContent = "";
 
-  let fruitList = document.createElement("ul");
+  let characterList = document.createElement("ul");
 
-  for (let i = 0; i < fruits.length; i++) {
+  for (let i = 0; i < characters.length; i++) {
     let item = document.createElement("li");
-    item.textContent = fruits[i];
-    fruitList.appendChild(item);
+    item.textContent = characters[i];
+    characterList.appendChild(item);
   }
 
-  fruitPanel.appendChild(fruitList);
+  characterPanel.appendChild(characterList);
 });
 
-let taskInput = document.getElementById("taskInput");
-let addTaskButton = document.getElementById("addTaskButton");
-let taskPanel = document.getElementById("taskPanel");
+let projectInput = document.getElementById("projectInput");
+let addProjectButton = document.getElementById("addProjectButton");
+let projectPanel = document.getElementById("projectPanel");
 
-function addTask() {
-  let taskText = taskInput.value.trim();
-  if (taskText === "") return;
+function addProject() {
+  let projectText = projectInput.value.trim();
+  if (projectText === "") return;
 
-  let task = document.createElement("div");
-  task.className = "task";
+  let project = document.createElement("div");
+  project.className = "task";
 
   let text = document.createElement("span");
-  text.textContent = taskText;
+  text.textContent = projectText;
 
   let removeButton = document.createElement("button");
   removeButton.type = "button";
-  removeButton.textContent = "Eliminar";
-  removeButton.setAttribute("aria-label", "Eliminar tarea: " + taskText);
+  removeButton.textContent = "Quitar";
+  removeButton.setAttribute("aria-label", "Quitar proyecto: " + projectText);
   removeButton.addEventListener("click", () => {
-    taskPanel.removeChild(task);
+    projectPanel.removeChild(project);
   });
 
-  task.appendChild(text);
-  task.appendChild(removeButton);
-  taskPanel.appendChild(task);
-  taskInput.value = "";
-  taskInput.focus();
+  project.appendChild(text);
+  project.appendChild(removeButton);
+  projectPanel.appendChild(project);
+  projectInput.value = "";
+  projectInput.focus();
 }
 
-addTaskButton.addEventListener("click", addTask);
+addProjectButton.addEventListener("click", addProject);
 
-taskInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") addTask();
+projectInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addProject();
 });

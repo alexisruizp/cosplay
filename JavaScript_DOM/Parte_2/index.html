@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios JavaScript y DOM - Parte 2</title>
+    <title>Cosplay en foco | Ejercicios DOM - Parte 2</title>
     <style>
       body {
         max-width: 760px;
@@ -24,7 +24,7 @@
         cursor: pointer;
       }
 
-      #taskPanel {
+      #projectPanel {
         display: grid;
         gap: 8px;
         margin-top: 16px;
@@ -47,17 +47,22 @@
   </head>
   <body>
     <section>
-      <h2>Lista de frutas</h2>
-      <button id="fruitButton" type="button">Mostrar frutas</button>
-      <div id="fruitPanel"></div>
+      <h2>Personajes de cosplay</h2>
+      <button id="characterButton" type="button">Mostrar personajes</button>
+      <div id="characterPanel"></div>
     </section>
 
     <section>
-      <h2>Generador de tareas</h2>
-      <label for="taskInput">Tarea</label>
-      <input id="taskInput" type="text" maxlength="100">
-      <button id="addTaskButton" type="button">Agregar tarea</button>
-      <div id="taskPanel"></div>
+      <h2>Proyectos de cosplay</h2>
+      <label for="projectInput">Proyecto</label>
+      <input
+        id="projectInput"
+        type="text"
+        maxlength="100"
+        placeholder="Ej. preparar el vestuario de Cantarella"
+      >
+      <button id="addProjectButton" type="button">Agregar proyecto</button>
+      <div id="projectPanel"></div>
     </section>
 
     <script src="./app.js"></script>
